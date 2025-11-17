@@ -422,8 +422,6 @@ Todas as funcionalidades obrigatórias foram implementadas! 🎉
 
 ---
 
-## 📞 Contato
-
 ## **Desenvolvido por:** Pedro Antonio
 
 ## 📄 Licença
