@@ -1,0 +1,55 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Usuario {
+  id         Int      @id @default(autoincrement())
+  nome       String   @db.VarChar(100)
+  email      String   @unique @db.VarChar(255)
+  senha      String   @db.VarChar(255)
+  created_at DateTime @default(now()) @map("created_at")
+
+  // Relacionamento
+  tarefas Tarefa[]
+
+  @@map("usuario")
+}
+
+model Tarefa {
+  id          Int      @id @default(autoincrement())
+  titulo      String   @db.VarChar(100)
+  descricao   String   @db.Text
+  status      Status   @default(Pendente)
+  prioridade  Prioridade @default(Media)
+  favorita    Boolean  @default(false)
+  criador_id  Int      @map("criador_id")
+  created_at  DateTime @default(now()) @map("created_at")
+  updated_at  DateTime @updatedAt @map("updated_at")
+
+  // Relacionamento
+  criador Usuario @relation(fields: [criador_id], references: [id], onDelete: Cascade)
+
+  @@index([criador_id])
+  @@index([status])
+  @@index([prioridade])
+  @@index([favorita])
+  @@map("tarefa")
+}
+
+enum Status {
+  Pendente
+  EmProgresso @map("Em Progresso")
+  Concluida   @map("Concluída")
+}
+
+enum Prioridade {
+  Baixa
+  Media  @map("Média")
+  Alta
+}
+
